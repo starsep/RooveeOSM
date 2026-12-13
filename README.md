@@ -9,8 +9,8 @@ Website at https://starsep.com/RooveeOSM/
 docker build -t rooveeosm .
 docker run --rm \
     -v "$(pwd)/cache:/app/cache" \
-    --env GITHUB_USERNAME=example \
-    --env GITHUB_TOKEN=12345 \
+    --env FORGEJO_HOST=git.example.com:22 \
+    --env FORGEJO_DEPLOY_KEY="$(base64 -w0 deploy_key)" \
     --env TZ=Europe/Warsaw \
     -t rooveeosm
 ```
